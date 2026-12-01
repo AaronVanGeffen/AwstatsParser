@@ -1,5 +1,9 @@
 # AwstatsParser changelog
 
+## version 2.1 (2026-12-01)
+* Sections can now be processed using a generator expression (AwstatsFile::getSectionGenerator).
+* The old section interface (AwstatsFile::getSection) still yields the full set of rows as an array.
+
 ## version 2.0 (2025-09-23)
 * Sections are now processed as-needed, reducing memory requirements.
 * Fix package autoload path in example merge script (GitHub#4).

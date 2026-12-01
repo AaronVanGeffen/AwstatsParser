@@ -1,8 +1,8 @@
 <?php
 /*
 Awstats Data File Parser / Merger / Generator
-@version: 2.0
-@date: 2025-09-23
+@version: 2.1
+@date: 2026-12-01
 @author: Aaron van Geffen
 @website: https://aaronweb.net/
 @license: BSD
