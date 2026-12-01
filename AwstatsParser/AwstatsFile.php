@@ -39,16 +39,29 @@ class AwstatsFile
 	}
 
 	/**
-	 * Processes all rows for particular section into an array of arrays.
+	 * Processes all rows for a particular section into an array of arrays.
 	 */
 	public function getSection(string $section)
+	{
+		$rows = [];
+		foreach ($this->getSectionGenerator($section) as $row)
+		{
+			$key = array_shift($row);
+			$rows[$key] = $row;
+		}
+		return $rows;
+	}
+
+	/**
+	 * Processes all rows for a particular section, yielding one row at a time.
+	 */
+	public function getSectionGenerator(string $section)
 	{
 		if (!$this->hasSection($section))
 			throw new DomainException('Unknown section: ' .  $section);
 
 		fseek($this->handle, $this->sections[$section]);
 
-		$rows = [];
 		while (!feof($this->handle))
 		{
 			$line = trim(fgets($this->handle));
@@ -59,11 +72,9 @@ class AwstatsFile
 				continue;
 
 			$row = explode(' ', $line);
-			$key = array_shift($row);
-			$rows[$key] = $row;
-		}
 
-		return $rows;
+			yield $row;
+		}
 	}
 
 	/**
